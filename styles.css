@@ -686,6 +686,19 @@ h3 {
   border-color: var(--ink, #17211f);
 }
 
+.badge-link-btn {
+  border-color: var(--teal) !important;
+  background: rgba(0, 229, 255, 0.12) !important;
+  color: var(--teal) !important;
+}
+
+.badge-link-btn:hover {
+  background: linear-gradient(135deg, var(--teal), var(--green)) !important;
+  color: #050810 !important;
+  border-color: transparent !important;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+}
+
 .certificate-dialog-toolbar p {
   margin: 0;
   color: var(--ink);

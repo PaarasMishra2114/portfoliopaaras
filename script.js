@@ -375,6 +375,7 @@
     const titleEl = document.getElementById("certificate-dialog-title");
     const imageEl = document.getElementById("certificate-dialog-image");
     const pdfEl = document.getElementById("certificate-dialog-pdf");
+    const badgeEl = document.getElementById("certificate-dialog-badge");
     const closeEl = document.getElementById("certificate-dialog-close");
 
     document.querySelectorAll("[data-certificate-open]").forEach((button) => {
@@ -382,6 +383,7 @@
         const title = button.getAttribute("data-certificate-title") || "";
         const image = button.getAttribute("data-certificate-image") || "";
         const pdf = button.getAttribute("data-certificate-pdf") || "";
+        const badge = button.getAttribute("data-certificate-badge") || "";
 
         titleEl.textContent = title;
         imageEl.src = image;
@@ -392,6 +394,13 @@
           pdfEl.hidden = false;
         } else {
           pdfEl.hidden = true;
+        }
+
+        if (badge && badgeEl) {
+          badgeEl.href = badge;
+          badgeEl.hidden = false;
+        } else if (badgeEl) {
+          badgeEl.hidden = true;
         }
 
         if (typeof dialog.showModal === "function") {
