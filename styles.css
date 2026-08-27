@@ -638,52 +638,59 @@ h3 {
 }
 
 .certificate-dialog {
-  width: min(980px, calc(100% - 2rem));
-  max-height: min(90vh, 900px);
-  padding: 0;
-  overflow: hidden auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: white;
-  box-shadow: 0 30px 90px rgba(23, 33, 31, 0.32);
+  width: fit-content !important;
+  max-width: min(900px, 94vw) !important;
+  max-height: min(90vh, 900px) !important;
+  margin: auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(0, 229, 255, 0.3) !important;
+  border-radius: 16px !important;
+  background: #0b0f19 !important;
+  color: #f0f4f8 !important;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8) !important;
 }
 
-.certificate-dialog::backdrop { background: rgba(23, 33, 31, 0.68); }
+.certificate-dialog::backdrop {
+  background: rgba(2, 4, 12, 0.88) !important;
+  backdrop-filter: blur(10px) !important;
+}
 
 .certificate-dialog-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.8rem 1rem;
-  border-bottom: 1px solid var(--line);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1.5rem !important;
+  padding: 0.8rem 1.2rem !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: #0e1424 !important;
 }
 
 .certificate-dialog-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
 }
 
 .pdf-link-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.4rem 0.85rem;
+  padding: 0.45rem 0.9rem;
   font-size: 0.825rem;
   font-weight: 600;
-  color: var(--ink);
-  background: #f4f6f5;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  color: #f0f4f8;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
   text-decoration: none;
   transition: all 180ms ease;
 }
 
 .pdf-link-btn:hover {
-  background: var(--ink, #17211f);
+  background: rgba(255, 255, 255, 0.2);
   color: white;
-  border-color: var(--ink, #17211f);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .badge-link-btn {
@@ -699,36 +706,62 @@ h3 {
   box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
 }
 
+[hidden],
+a[hidden],
+button[hidden],
+#certificate-dialog-pdf[hidden],
+#certificate-dialog-pdf:not([href]),
+#certificate-dialog-pdf[href=""],
+#certificate-dialog-pdf[href="#"],
+#certificate-dialog-badge[hidden],
+#certificate-dialog-badge:not([href]),
+#certificate-dialog-badge[href=""],
+#certificate-dialog-badge[href="#"],
+.pdf-link-btn[hidden],
+.badge-link-btn[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
 .certificate-dialog-toolbar p {
-  margin: 0;
-  color: var(--ink);
-  font-size: 0.95rem;
-  font-weight: 800;
+  margin: 0 !important;
+  color: #f0f4f8 !important;
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
 }
 
 .dialog-close {
-  display: grid;
-  width: 2.1rem;
-  height: 2.1rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: white;
-  cursor: pointer;
-  font-size: 1.55rem;
-  line-height: 1;
-  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+  display: grid !important;
+  width: 2.1rem !important;
+  height: 2.1rem !important;
+  flex: 0 0 auto !important;
+  place-items: center !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f0f4f8 !important;
+  cursor: pointer !important;
+  font-size: 1.4rem !important;
+  line-height: 1 !important;
+  transition: all 180ms ease !important;
 }
 
-.dialog-close:hover { border-color: var(--coral); background: var(--coral); color: white; }
+.dialog-close:hover {
+  border-color: var(--coral) !important;
+  background: var(--coral) !important;
+  color: white !important;
+}
 
 .certificate-dialog > img {
-  display: block;
-  width: 100%;
-  max-height: calc(90vh - 4.5rem);
-  background: #edf2ef;
-  object-fit: contain;
+  display: block !important;
+  max-width: 100% !important;
+  max-height: calc(88vh - 4.5rem) !important;
+  width: auto !important;
+  height: auto !important;
+  background: #0b0f19 !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
 }
 
 .credentials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -1537,10 +1570,19 @@ html[data-theme="dark"] .education-card {
 
 html[data-theme="dark"] .certificate-dialog {
   border: 1px solid rgba(0, 229, 255, 0.3);
-  background: #0f172a;
+  background: #0b0f19 !important;
   color: var(--ink);
   box-shadow: 0 25px 80px rgba(0, 229, 255, 0.25);
   border-radius: 20px;
+}
+
+html[data-theme="dark"] .certificate-dialog > img {
+  background: #0b0f19 !important;
+}
+
+html[data-theme="dark"] .certificate-dialog-toolbar {
+  background: #0e1424 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
 html[data-theme="dark"] .certificate-dialog::backdrop {

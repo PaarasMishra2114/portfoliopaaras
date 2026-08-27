@@ -389,18 +389,22 @@
         imageEl.src = image;
         imageEl.alt = `${title} certificate for Paaras Mishra`;
 
-        if (pdf) {
+        if (pdf && pdfEl) {
           pdfEl.href = pdf;
           pdfEl.hidden = false;
-        } else {
+          pdfEl.style.display = "inline-flex";
+        } else if (pdfEl) {
           pdfEl.hidden = true;
+          pdfEl.style.display = "none";
         }
 
         if (badge && badgeEl) {
           badgeEl.href = badge;
           badgeEl.hidden = false;
+          badgeEl.style.display = "inline-flex";
         } else if (badgeEl) {
           badgeEl.hidden = true;
+          badgeEl.style.display = "none";
         }
 
         if (typeof dialog.showModal === "function") {
